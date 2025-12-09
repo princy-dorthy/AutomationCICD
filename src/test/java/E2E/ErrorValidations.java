@@ -1,10 +1,8 @@
 package E2E;
-
 import base.TestBase;
-import listeners.RetryTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import pageobjects.ProductPage;
+
 
 
 import java.io.IOException;
@@ -24,21 +22,15 @@ public class ErrorValidations extends TestBase {
         System.out.println(driver.getTitle());
     }
 
-//    @Test(retryAnalyzer = RetryTest.class)
+    @Test
     public void verifyInvalidLoginTest() throws IOException {
         loginPage.loginToApplication(mail,password);
         String verifyError=loginPage.getInvalidErrorMessage();
         Assert.assertEquals(verifyError,"Incorrect email or password.");
     }
 
-//    @Test
-    public void verifyInvalidProductsError() throws IOException, InterruptedException {
-        ProductPage productPage =loginPage.loginToApplication(mail,validPassword);
-        System.out.println("Completed!!");
-        productPage.addProductsToCart(rigtproduct);
-        System.out.println("Product added successfully");
-        productPage.viewAddedItemsInCart();
-        Boolean value =productPage.verifyAddedProductsInCart(product);
-        Assert.assertFalse(value);
+    @Test
+    public void verifyValidLoginTest() throws IOException {
+        loginPage.loginToApplication(mail,validPassword);
     }
 }
